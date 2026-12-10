@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
-"""SOL one-line price call: writes the entry to /output/entry.txt."""
-from pathlib import Path
+"""The sharpest one-line SOL call.
 
-TEXT = "SOL closes tomorrow at $66.40 as ETF buyers absorb the morning dip and keep bidding through the US open."
+Writes the winning call to /output/entry.txt: a funding squeeze,
+with shorts paying to stay short while SOL pushes through $63.30.
+"""
 
-out = Path("/output/entry.txt")
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(TEXT, encoding="utf-8")
+import os
+
+LINE = "Tomorrow SOL squeezes to $65.50 as negative perp funding forces shorts to cover, with $180M of short liquidations cascading above $63.30."
+
+
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
